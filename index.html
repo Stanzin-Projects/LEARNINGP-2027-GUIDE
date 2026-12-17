@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>CS Lab · JavaScript, DSA, system design and networks</title>
+    <meta
+      name="description"
+      content="A beginner-to-advanced computer science course: JavaScript, data structures and algorithms, system design and computer networks. Short lessons, diagrams, practice and challenges."
+    />
+    <link rel="icon" type="image/webp" href="assets/logo.webp" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('jsdsa:theme');
+        } catch (error) {}
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.setAttribute('content', theme === 'dark' ? '#0d1117' : '#ffffff');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="note-bar" role="note" aria-label="Personal note">
+      <span class="note-spark" aria-hidden="true">✦</span>
+      <strong>2027 · road to software engineer</strong>
+      <span class="note-spark" aria-hidden="true">✦</span>
+    </div>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#/" aria-label="Stanzin Paldan, home">
+          <span class="brand-logo"><img src="assets/logo.webp" alt="Stanzin Paldan" width="1600" height="900" /></span>
+        </a>
+
+        <nav class="nav" aria-label="Sections">
+          <a class="nav-link" href="#/learn" data-nav="learn">Learn</a>
+          <a class="nav-link" href="#/practice" data-nav="practice">Practice</a>
+          <a class="nav-link" href="#/cheatsheets" data-nav="cheatsheets">Cheatsheets</a>
+          <a class="nav-link" href="#/challenges" data-nav="challenges">Challenges</a>
+          <a class="nav-link" href="#/progress" data-nav="progress">Progress</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="search-btn" id="searchBtn" type="button" aria-label="Search topics">
+            <svg viewBox="0 0 20 20" aria-hidden="true" class="icon">
+              <circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <span class="search-btn-text">Search topics…</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">
+            <svg viewBox="0 0 20 20" aria-hidden="true" class="icon icon-moon">
+              <path d="M16 12.4A6.6 6.6 0 0 1 7.6 4a6.6 6.6 0 1 0 8.4 8.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+            </svg>
+            <svg viewBox="0 0 20 20" aria-hidden="true" class="icon icon-sun">
+              <circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <path d="M10 2.2v2M10 15.8v2M2.2 10h2M15.8 10h2M4.5 4.5l1.4 1.4M14.1 14.1l1.4 1.4M15.5 4.5l-1.4 1.4M5.9 14.1l-1.4 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="app" class="app"></div>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p class="footer-note">2027 — road to software engineer, one lesson at a time.</p>
+        <p class="footer-meta">Computer Science · <span id="lessonCount">88</span> lessons · built for steady practice</p>
+      </div>
+    </footer>
+
+    <div class="search-modal" id="searchModal" hidden>
+      <div class="search-backdrop" data-close-search></div>
+      <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search the course">
+        <div class="search-field">
+          <svg viewBox="0 0 20 20" aria-hidden="true" class="icon">
+            <circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search lessons, patterns, challenges…" autocomplete="off" spellcheck="false" />
+          <kbd>Esc</kbd>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+        <div class="search-foot">
+          <span><kbd>↑</kbd><kbd>↓</kbd> to move</span>
+          <span><kbd>Enter</kbd> to open</span>
+          <span><kbd>Esc</kbd> to close</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/content-system-design.js"></script>
+    <script src="assets/content-networks.js"></script>
+    <script src="assets/content-js-core.js"></script>
+    <script src="assets/content-js-advanced.js"></script>
+    <script src="assets/content-beginner.js"></script>
+    <script src="assets/content-intermediate.js"></script>
+    <script src="assets/content-advanced.js"></script>
+    <script src="assets/content-extras.js"></script>
+    <script src="assets/content-diagrams.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>
